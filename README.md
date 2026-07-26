@@ -12,17 +12,22 @@
   <img src="assets/readme-figure.png" alt="Structural Risk Adjustments overview" width="100%">
 </p>
 
-**Figure 1.** The overview figure connects factor exposures, covariance estimation, structural constraints, risk adjustment, portfolio weights, and performance diagnostics into a single research workflow.
+## Abstract
 
-## Scope
+This repository is a conference-style artifact for structural risk adjustment and index-enhancement simulations. It packages the code and notes needed to inspect the central research question: How do structural constraints reshape factor-risk exposure and index-enhancement outcomes? The emphasis is on transparent entry points, reproducible execution, and clear separation between code, local data, and generated outputs.
 
-This repository is organized as a conference-style research artifact for factor-risk adjustment and index-enhancement simulations. Structural Risk Adjustments implements a MATLAB workflow for estimating factor exposures, adjusting structural risk, and evaluating index-enhancement simulations. Numbered scripts make the research path auditable from exposure estimation through batch simulation.
+## Artifact at a Glance
 
-The README is structured for fast inspection by reviewers and future collaborators: it states the artifact scope, the main entry points, the reproduction path, and the outputs that should be checked after a run.
+| Item | Details |
+| --- | --- |
+| Research question | How do structural constraints reshape factor-risk exposure and index-enhancement outcomes? |
+| Primary artifact | MATLAB scripts for exposure, covariance, neutralization, enhancement, and simulation. |
+| Main entry points | `step1_factor_expo.m` through `step8_simulate_batch.m` |
+| Expected outputs | Risk-adjusted weights, simulation tables, and performance diagnostics. |
 
-## Artifact Contents
+## Repository Structure
 
-| Component | Role |
+| Item | Details |
 | --- | --- |
 | `step1_factor_expo.m` | factor exposure construction. |
 | `step2_cov_estimate.m`, `step3_predict_demo.m` | risk estimation and prediction steps. |
@@ -30,28 +35,28 @@ The README is structured for fast inspection by reviewers and future collaborato
 | `step5_enhance_demo.m`, `step6_enhance_test.m` | index-enhancement experiments. |
 | `step7_simulate_test.m`, `step8_simulate_batch.m` | single-run and batch simulation scripts. |
 
-## Reproduction Guide
+## Reproducibility Protocol
 
 1. `git clone git@github.com:Hik289/structural-risk-adjustments.git`
 2. Open MATLAB and add the repository root plus `utils/` to the path.
 3. Run the numbered scripts in order when reproducing the complete workflow.
+4. Record the data window, random seed, software versions, machine type, and exact command used for any full rerun.
+5. Store regenerated figures, tables, checkpoints, or reports under the existing result folders instead of overwriting raw inputs.
 
-For a full rerun, record the data window, random seed, software versions, machine type, and command used for each experiment. Keep raw datasets outside Git unless they are small public fixtures.
+## Evaluation Protocol
 
-## Experimental Workflow
-
-| Stage | What to Check |
+| Step | Reviewer-facing check |
 | --- | --- |
-| Setup | Confirm local data paths, environment packages, and any MATLAB or notebook paths before running experiments. |
-| Run | Execute the smallest script or notebook first, then scale to the full experiment once outputs match expectations. |
-| Inspect | Compare generated figures, logs, tables, and saved result folders against the intended analysis. |
-| Extend | Add new experiments as separate scripts or notebooks with explicit names instead of overwriting existing artifacts. |
+| Environment | Confirm the listed runtime or notebook environment starts without modifying tracked files. |
+| Minimal run | Execute the smallest entry point before launching longer experiments. |
+| Output check | Compare regenerated files with the expected figures, tables, logs, or reports named in this README. |
+| Extension check | Add new runs as separate scripts, notebooks, or result folders with explicit names. |
 
-## Expected Outputs
+## Expected Results
 
-- Recreated figures, tables, notebooks, reports, or saved result files from the listed entry points.
-- A clear mapping from each experiment command to its generated output location.
-- Updated notes when a script depends on local data, private paths, or external software.
+- The main scripts or notebooks should regenerate the project-specific artifacts listed in **Artifact at a Glance**.
+- Outputs should be traceable to a command, parameter setting, and data window.
+- Any private data path or machine-specific setting should be documented before sharing the artifact externally.
 
 ## Paper or Reference
 
@@ -59,7 +64,7 @@ Related paper: [https://arxiv.org/abs/2311.06667](https://arxiv.org/abs/2311.066
 
 ## Citation
 
-If this repository supports academic work, cite the linked paper when available. Otherwise cite the repository version used in your experiment.
+If this repository supports a paper, cite the paper first and the artifact version second. If no paper is attached, cite the repository snapshot used in the experiment.
 
 ```bibtex
 @misc{structural_risk_adjustments_artifact_2026,
@@ -67,7 +72,7 @@ If this repository supports academic work, cite the linked paper when available.
   author = {Hik289},
   year = {2026},
   howpublished = {\url{https://github.com/Hik289/structural-risk-adjustments}},
-  note = {Research artifact}
+  note = {Conference-style research artifact}
 }
 ```
 
@@ -75,11 +80,11 @@ If this repository supports academic work, cite the linked paper when available.
 
 No explicit license file is included yet. Add one before public reuse, redistribution, or package release.
 
-## Reviewer Notes
+## Reviewer Checklist
 
-| Item | Status |
+| Claim | How to inspect it |
 | --- | --- |
-| Code | Included in this repository. |
-| Data | Expected to be configured locally unless a small fixture is committed. |
-| Environment | Base dependencies are listed in the reproduction guide; pin a lockfile for archival release. |
-| Results | Store generated artifacts under the existing result, report, log, or output folders. |
+| Code availability | Code and notebooks are present in the repository. |
+| Reproducibility | The protocol above gives the expected setup and run order. |
+| Result traceability | Generated outputs should live in named result, report, log, or output folders. |
+| Extensibility | New experiments should preserve existing artifacts and add clearly named outputs. |
